@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRM Garden — Learn Design Research Methodology</title>
+  <meta name="description" content="An interactive 3D garden to learn the four stages of Design Research Methodology (DRM): Research Clarification, Descriptive Study I, Prescriptive Study, Descriptive Study II." />
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.162.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.162.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <!-- Loading -->
+  <div id="loader">
+    <div class="loader-flower">🌿</div>
+    <div class="loader-title">DRM&nbsp;GARDEN</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    <div class="loader-sub">planting the garden…</div>
+  </div>
+
+  <!-- Landing / intro -->
+  <div id="landing" class="overlay hidden">
+    <div class="landing-card">
+      <div class="landing-eyebrow">DESIGN RESEARCH METHODOLOGY</div>
+      <h1 class="landing-title">DRM Garden</h1>
+      <p class="landing-lede">
+        A living map of <strong>Design Research Methodology</strong> — the framework by
+        Blessing &amp; Chakrabarti for doing design research rigorously.
+        Every concept is a glowing tree; every link is a branch between ideas.
+      </p>
+      <div class="landing-flow">
+        <span class="flow-node" data-stage="1">RC</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node" data-stage="2">DS-I</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node" data-stage="3">PS</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-node" data-stage="4">DS-II</span>
+      </div>
+      <div class="landing-actions">
+        <button id="btn-tour" class="btn btn-primary">▶ &nbsp;Guided Tour — learn the 4 stages</button>
+        <button id="btn-explore" class="btn btn-ghost">Explore freely</button>
+      </div>
+      <div class="landing-hint">5-minute tour · or wander the garden and click any tree</div>
+    </div>
+  </div>
+
+  <!-- Garden canvas -->
+  <div id="garden-root">
+    <div id="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">🌿 DRM Garden</span>
+      </div>
+      <input id="sidebar-search" class="sidebar-search" type="text" placeholder="Filter trees…" />
+      <button id="sidebar-tour" class="sidebar-tour-btn">▶ Guided Tour</button>
+      <div class="sidebar-section">Stages &amp; Topics</div>
+      <div id="folder-list" class="folder-list"></div>
+      <div class="sidebar-section">Tags</div>
+      <div id="tag-list" class="tag-list"></div>
+      <div class="sidebar-legend">
+        <div class="legend-item"><span class="dot" style="background:#ff8c42"></span> Hover tree → connections</div>
+        <div class="legend-item"><span class="dot" style="background:#4ECDC4"></span> Click tree → read note</div>
+        <div class="legend-item"><kbd>Ctrl</kbd>+<kbd>K</kbd> quick search</div>
+      </div>
+    </div>
+
+    <div id="main">
+      <div id="canvas-wrap"></div>
+
+      <!-- top hover tooltip -->
+      <div id="info-panel" class="info-panel hidden"></div>
+
+      <!-- arc-follow panel -->
+      <div id="link-hover" class="link-hover hidden"></div>
+
+      <!-- fullscreen + home -->
+      <div id="top-controls">
+        <button id="btn-home" class="round-btn" title="Back to intro">⌂</button>
+        <button id="btn-fs" class="round-btn" title="Fullscreen (F)">⛶</button>
+      </div>
+
+      <!-- note reading panel -->
+      <div id="note-panel" class="note-panel hidden">
+        <div id="note-close" class="note-close">✕</div>
+        <div id="note-content"></div>
+      </div>
+
+      <!-- guided tour panel -->
+      <div id="tour-panel" class="tour-panel hidden">
+        <div id="tour-progress" class="tour-progress"></div>
+        <div id="tour-body" class="tour-body"></div>
+        <div class="tour-nav">
+          <button id="tour-prev" class="btn btn-ghost btn-sm">‹ Back</button>
+          <button id="tour-exit" class="btn btn-ghost btn-sm">Exit tour</button>
+          <button id="tour-next" class="btn btn-primary btn-sm">Next ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- quick search overlay -->
+  <div id="search-overlay" class="search-overlay hidden">
+    <div class="search-box">
+      <input id="search-main" class="search-main" type="text" placeholder="Search notes — type to find, Enter to open, Esc to close" />
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
